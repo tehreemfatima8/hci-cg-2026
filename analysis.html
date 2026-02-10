@@ -1,197 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Character encoding for consistent rendering -->
-  <meta charset="UTF-8">
-
-  <!-- Page title shown in browser tab and announced by screen readers -->
-  <title>Interaction Analysis – Norman vs. GOMS</title>
-
-  <style>
-    /* Minimal styling (Lab 01 allowed): highlight rows where Norman and GOMS directly correspond */
-    .norman-goms-match {
-      background-color: #fff3cd; /* warm, subtle amber */
-    }
-  </style>
+    <meta charset="UTF-8">
+    <title>analysis</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 16px; color: #333; background-color: #fff; }
+        h1, h2 { color: #000; }
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 8px; }
+    </style>
 </head>
 <body>
-
-  <!-- Page header: identifies topic and context -->
-  <header>
-    <h1>Interaction Analysis</h1>
-    <p>Norman (1988) vs. GOMS (1983): Enable Wi-Fi (iPhone 13 / Samsung S25)</p>
-  </header>
-
-  <!-- Primary navigation: consistent across all site pages -->
-  <nav aria-label="Primary navigation">
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="cv.html">CV</a></li>
-      <li><a href="contact.html">Contact</a></li>
-
-      <!-- Current page indicated for screen reader orientation -->
-      <li><a href="analysis.html" aria-current="page">Interaction Analysis</a></li>
-      <li><a href="norman2klm.html">Norman–GOMS–KLM</a></li>
-      <li><a href="assignment01.html">Lab 01 Rules</a></li>
-    </ul>
-  </nav>
-
-  <!-- Main landmark: unique content of this page -->
-  <main>
-
-    <section>
-      <h2>Norman vs. GOMS Comparison Table</h2>
-
-      <!-- Data table: caption + thead/tbody support accessibility -->
-      <table border="1">
-        <caption>
-          Comparison of Norman’s stages and GOMS concepts using the Wi-Fi toggle example
-        </caption>
-
-        <thead>
-          <tr>
-            <th scope="col">Norman’s Stage</th>
-            <th scope="col">Real-World Example (iPhone 13 / Samsung S25)</th>
-            <th scope="col">GOMS Interpretation &amp; Rationale<br>GOMS 1983 vs. Norman’s 1988</th>
-            <th scope="col">Alignment Analysis</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <!-- Highlighted rows indicate direct Norman ↔ GOMS correspondence -->
-          <tr class="norman-goms-match">
-            <th scope="row">
-              Goal ↔ GOAL<br>
-              (User intention)
-            </th>
-            <td>
-              “I need Wi-Fi ON to access the internet.”
-            </td>
-            <td>
-              ✅ <strong>Goal:</strong> Enable-Wi-Fi.<br>
-              Top-level objective in GOMS.<br><br>
-              Both Goal and Methods are “intentions,” but at different levels of abstraction.
-            </td>
-            <td>
-              ✅ <strong>Perfect Match</strong><br>
-              Direct correspondence between models.
-            </td>
-          </tr>
-
-          <tr class="norman-goms-match">
-            <th scope="row">
-              Plan ↔ METHOD &amp; Selection Rules<br><br>
-              Mental state before action or High level of intention<br><br>
-              Cognitive decision state before execution
-            </th>
-            <td>
-              Decision (Cognitive Step):<br>
-              “I’ll use the quick toggle.”<br><br>
-
-              <strong>Note:</strong> GOMS typically models a single dominant method for simple, routine tasks.<br><br>
-
-              If multiple methods were modeled, Selection Rules would formally encode the choice logic that Norman lumps under “Planning.”<br><br>
-
-              User implicitly prefers quick toggle over Settings due to efficiency.
-            </td>
-            <td>
-              ✅ <strong>Method &amp; Selection Rules:</strong><br><br>
-
-              • iPhone: Swipe down → Control Center → Wi-Fi<br>
-              • Samsung: Swipe down → Quick Panel → Wi-Fi<br><br>
-
-              <strong>Selection Rule (optional):</strong>
-              If device is unlocked → use Quick-Toggle-Method.
-              Used only when multiple methods are explicitly modeled.
-            </td>
-            <td>
-              ✅ <strong>Conceptual Match</strong><br>
-              Both models represent high-level action planning.<br><br>
-
-              Norman’s “Plan” is realized as the GOMS “Method.” The choice aspect is implicit in GOMS for simple cases, explicit as Selection Rules for complex ones.<br><br>
-
-              🟡 <strong>Contextual Alignment</strong> — Handled implicitly in Norman; explicit but optional in GOMS.
-            </td>
-          </tr>
-
-          <tr>
-            <th scope="row">Specify</th>
-            <td>
-              Visual search &amp; targeting:<br><br>
-              User locates (finds) the fan-shaped Wi-Fi icon among other toggles.<br><br>
-              Specification is about perception and meaning, not timing.
-            </td>
-            <td>
-              <strong>Not Explicitly Modeled.</strong><br><br>
-              GOMS assumes the correct UI object is already known. KLM may include mental preparation.<br><br>
-              KLM’s [M] operator ≠ Norman’s Specify.
-            </td>
-            <td>
-              <strong>Key Divergence</strong><br><br>
-              This is cognitive work Norman explains.<br><br>
-              GOMS abstracts this cognitive work away rather than modeling it explicitly,<br>
-              OR as part of a mental operator [M] in Execute/Operator.
-            </td>
-          </tr>
-
-          <tr class="norman-goms-match">
-            <th scope="row">Execute ↔ OPERATOR</th>
-            <td>
-              Physical Action: Finger taps the Wi-Fi toggle.<br>
-              • Touchscreen tap duration: ~0.2 seconds (KLM: [K] or [B]).
-            </td>
-            <td>
-              <strong>Operator:</strong> Tap (or click).<br>
-              This is a primitive, timed motor action.<br><br>
-
-              <strong>KLM Sequence:</strong> [M][P][K]<br>
-              • [M]: Mental prep to point (~1.35s)<br>
-              • [P]: Point to icon (~1.1s)<br>
-              • [K]: Keystroke/tap (~0.2s)
-            </td>
-            <td>
-              ✅ <strong>Direct Match</strong><br>
-              This is the empirical core both models acknowledge.
-            </td>
-          </tr>
-
-          <tr>
-            <th scope="row">Perceive / Interpret / Evaluate</th>
-            <td>
-              Feedback Loop:<br>
-              1. Perceive: Toggle color changes (grey → blue).<br>
-              2. Interpret: “Blue = ON; connection active.”<br>
-              3. Evaluate: Wi-Fi icon appears in status bar; internet works.
-            </td>
-            <td>
-              <strong>Not Modeled in GOMS.</strong><br><br>
-              GOMS assumes perfect perception, instant interpretation, and automatic goal satisfaction.<br>
-              No time cost or cognitive stage is allocated.
-            </td>
-            <td>
-              <strong>Fundamental Divergence</strong><br><br>
-              This is the heart of Norman’s model (closing the Gulf of Evaluation) and is entirely outside GOMS’s scope.
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
-    </section>
-
-    <section>
-      <h2>Quick Note</h2>
-      <p>
-        This page is included as a conceptual reference for Lab 01. Students should focus on writing clean,
-        semantic HTML and be able to explain how their structure supports usability and accessibility.
-      </p>
-    </section>
-
-  </main>
-
-  <!-- Footer: supplementary navigation -->
-  <footer>
-    <p><a href="index.html">Back to Home</a></p>
-  </footer>
-
+    <header>
+        <h1>Norman, GOMS, and KLM Comparison</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cv.html">CV</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="analysis.html" aria-current="page">Analysis</a></li>
+            <li><a href="discussion.html">Discussion</a></li>
+            <li><a href="mistakes.html" >Common HTML Mistakes</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section>
+            <h2>Comparison Table</h2>
+            <table>
+                <caption>Difference Between Norman, GOMS, and KLM (with Operators)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Aspect</th>
+                        <th scope="col">Norman’s Action Cycle</th>
+                        <th scope="col">GOMS</th>
+                        <th scope="col">KLM + Operators</th>
+                        <th scope="col">Why This Point Is Interesting</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Main Idea</th>
+                        <td>From Dix's book, Norman's model dives into what's going on in a user's mind during interaction, like the full cycle from thinking about a goal to checking if it worked. It's about understanding the whole process, including stages like planning and feedback.</td>
+                        <td>GOMS breaks tasks into goals, operators, methods, and selection rules, focusing on how an expert does things step by step. Dix explains it's for modeling skilled actions, not the messy parts of real life.</td>
+                        <td>KLM adds timing to GOMS with operators like K (keystroke), P (point), H (home), M (mental), and R (response) to predict exact execution time. It's all about measuring physical actions.</td>
+                        <td>This shows the shift from just understanding problems (Norman) to structuring tasks (GOMS) and finally timing them out (KLM). I think it's cool how they build on each other, like layers in HCI.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">View of the User</th>
+                        <td>Users are seen as normal people who might hesitate or mess up – it's realistic, accounting for human flaws. Dix ties this to Norman's idea of fallible humans.</td>
+                        <td>Users are experts who know what to do, executing procedures smoothly. No mistakes assumed here.</td>
+                        <td>Users are like motors running actions, with fully trained skills. It's very mechanical.</td>
+                        <td>Each model strips away more of the "human" stuff – Norman keeps it real, GOMS assumes skill, KLM goes robotic. This helps me see why KLM works for pros but not beginners.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Primary Focus</th>
+                        <td>Cognition and interpretation – what's in the user's head before and after actions.</td>
+                        <td>Task structure – breaking down goals and methods.</td>
+                        <td>Physical execution – timing low-level actions.</td>
+                        <td>They cover different layers: mental (Norman), procedural (GOMS), physical (KLM). From Dix, it's like zooming in from big picture to tiny details.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Handling of Errors</th>
+                        <td>Errors are key, explained by gulfs of execution and evaluation. Dix shows how mismatches cause issues.</td>
+                        <td>Errors are mostly ignored; assumes correct sequences.</td>
+                        <td>Errors are outside the scope of KLM, since the model is meant for ideal, expert performance</td>
+                        <td>This is why GOMS and KLM miss usability bugs that Norman catches.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Feedback & Interpretation</th>
+                        <td>Feedback is modeled deeply – perceiving, interpreting, evaluating. Norman stresses its role.</td>
+                        <td>Assumed perfect; not really discussed.</td>
+                        <td>Ignored; focus is on actions, not responses.</td>
+                        <td>Norman shows why feedback matters for good design. Without it, GOMS/KLM skip a big part of interaction, which I think is a gap.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Time Prediction</th>
+                        <td>No timing; it's not about speed.</td>
+                        <td>Coarse timing through task structure.</td>
+                        <td>Precise timing with operators like K, P, etc. Dix calls this where math enters HCI.</td>
+                        <td>KLM's strength is predicting how long things take. I noted that Norman is qualitative, while KLM is quantitative.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Level of Detail</th>
+                        <td>High-level and conceptual, broad explanations.</td>
+                        <td>Mid-level procedural, step-by-step.</td>
+                        <td>Very low-level physical actions, like muscle movements.</td>
+                        <td>It's like going from strategy (Norman) to tactics (GOMS) to execution (KLM). Dix's analogy of zooming in helped me understand this.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Mental Activity Modeled</th>
+                        <td>Rich mental work before and after action.</td>
+                        <td>Minimal mental activity.</td>
+                        <td>Only brief "M" pauses for thinking.</td>
+                        <td>Cognitive depth drops across them. Norman captures full thinking, which is important for usability, while KLM simplifies it a lot.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Assumption About Expertise</th>
+                        <td>Works for novices who are learning.</td>
+                        <td>Designed for experts.</td>
+                        <td>Assumes fully trained motor skills.</td>
+                        <td>Explains why KLM fails for beginners – it needs experts. I think this is key for choosing the right model.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Design Use Case</th>
+                        <td>Diagnosing usability problems.</td>
+                        <td>Comparing task methods.</td>
+                        <td>Optimizing interaction speed.</td>
+                        <td>Each supports different decisions: fixing issues (Norman), comparing options (GOMS), speeding up (KLM).</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Learning vs Routine Use</th>
+                        <td>Great for first-time users and learning.</td>
+                        <td>Best for routine tasks.</td>
+                        <td>Assumes routine, trained actions.</td>
+                        <td>Norman fits onboarding, GOMS/KLM efficiency. Dix points this out, and I see it in app design.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Real-Life Usage</th>
+                        <td>Matches messy, unpredictable scenarios.</td>
+                        <td>Struggles with chaos; best in controlled settings.</td>
+                        <td>Needs reinterpretation for modern UIs like touch.</td>
+                        <td>GOMS/KLM struggle with mobile or interruptions. Norman adapts better, which is why it's still taught.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Closure & Task Completion</th>
+                        <td>Psychological closure, like feeling done (e.g., ATM example).</td>
+                        <td>Task ends when goal is met.</td>
+                        <td>Ends when operators finish.</td>
+                        <td>Norman explains why users quit early. It's about satisfaction, not just mechanics.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Flexibility</th>
+                        <td>Very flexible and descriptive.</td>
+                        <td>Moderately flexible.</td>
+                        <td>Very rigid.</td>
+                        <td>Trade-off between realism (Norman) and precision (KLM). I think this shows their strengths and limits.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Philosophical Stance</th>
+                        <td>Design should match human psychology.</td>
+                        <td>Humans as procedures.</td>
+                        <td>Humans as predictable motors.</td>
+                        <td>Three views of users: psychological (Norman), procedural (GOMS), mechanical (KLM). Dix highlights this debate.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Out-of-the-Box Insight: Emotional Cost</th>
+                        <td>Can explain frustration or confusion.</td>
+                        <td>Emotion irrelevant.</td>
+                        <td>Emotion irrelevant.</td>
+                        <td>Norman aligns with UX, considering feelings. I added this because emotions matter in design.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 BSCS Student</p>
+    </footer>
 </body>
 </html>

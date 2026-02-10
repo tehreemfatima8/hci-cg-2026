@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Common HTML Mistakes</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 16px; color: #333; background-color: #fff; }
+        h1, h2 { color: #000; }
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 8px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Common HTML Mistakes</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cv.html">CV</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="analysis.html">Analysis</a></li>
+            <li><a href="discussion.html">Discussion</a></li>
+            <li><a href="mistakes.html" aria-current="page">Common HTML Mistakes</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section>
+            <h2>Common Mistakes</h2>
+            <table>
+                <caption>Common HTML Mistakes</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Issue</th>
+                        <th scope="col">Wrong HTML</th>
+                        <th scope="col">Correct HTML</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">1. Navigation link directly inside &lt;ul&gt; (common)</th>
+                        <td>&lt;ul&gt;&lt;a href="home.html"&gt;Home&lt;/a&gt;&lt;/ul&gt;</td>
+                        <td>&lt;ul&gt;&lt;li&gt;&lt;a href="home.html"&gt;Home&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">2. Multiple &lt;h1&gt; on a page without semantic purpose (tricky)</th>
+                        <td>&lt;h1&gt;Welcome&lt;/h1&gt;&lt;h1&gt;About Us&lt;/h1&gt;</td>
+                        <td>&lt;h1&gt;Welcome&lt;/h1&gt;&lt;h2&gt;About Us&lt;/h2&gt;</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">3. &lt;label&gt; not associated with input (for/id mismatch)</th>
+                        <td>&lt;label for="username"&gt;Username&lt;/label&gt;&lt;input id="user" type="text"&gt;</td>
+                        <td>&lt;label for="user"&gt;Username&lt;/label&gt;&lt;input id="user" type="text"&gt;</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">4. Table missing &lt;caption&gt; or &lt;th&gt; (common)</th>
+                        <td>&lt;table&gt;&lt;tr&gt;&lt;td&gt;Name&lt;/td&gt;&lt;td&gt;Age&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</td>
+                        <td>&lt;table&gt;&lt;caption&gt;People Info&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Name&lt;/th&gt;&lt;th scope="col"&gt;Age&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;/table&gt;</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">5. Missing alt attribute for images (tricky & common for accessibility)</th>
+                        <td>&lt;img src="logo.png"&gt;</td>
+                        <td>&lt;img src="logo.png" alt="Company Logo"&gt;</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">6. Improper use of ARIA roles (e.g., role="button" without interactive element)</th>
+                        <td>&lt;div role="button" onclick="alert('Clicked!')"&gt;Click me&lt;/div&gt;</td>
+                        <td>&lt;button onclick="alert('Clicked!')"&gt;Click me&lt;/button&gt;</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">7. Form control inside &lt;p&gt; or invalid nesting (tricky)</th>
+                        <td>&lt;p&gt;&lt;input type="text" name="email"&gt;&lt;/p&gt;</td>
+                        <td>&lt;label for="email"&gt;Email&lt;/label&gt;&lt;input id="email" type="text" name="email"&gt;</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">8. Using &lt;br&gt; for spacing instead of semantic structure (common)</th>
+                        <td>&lt;h2&gt;Title&lt;br&gt;&lt;/h2&gt;</td>
+                        <td>&lt;h2&gt;Title&lt;/h2&gt;</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 BSCS Student</p>
+    </footer>
+</body>
+</html>
